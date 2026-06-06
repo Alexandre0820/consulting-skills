@@ -13,7 +13,6 @@
             --text: #1e293b;
             --text-light: #64748b;
             --border: #e2e8f0;
-            --accent: #f59e0b;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -24,7 +23,6 @@
         }
         .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
-        /* Hero */
         .hero {
             background: linear-gradient(135deg, var(--primary), #7c3aed);
             color: white;
@@ -32,13 +30,11 @@
             text-align: center;
         }
         .hero h1 { font-size: 2.5rem; margin-bottom: 16px; font-weight: 700; }
-        .hero p { font-size: 1.15rem; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+        .hero p { font-size: 1.15rem; opacity: 0.9; max-width: 640px; margin: 0 auto; line-height: 1.7; }
 
-        /* Section */
         .section { padding: 60px 0; }
         .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 32px; text-align: center; }
 
-        /* Skills Grid */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -72,7 +68,6 @@
         .skill-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
         .skill-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.5; }
 
-        /* Structure */
         .structure-list {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -87,7 +82,6 @@
         .structure-item h4 { font-size: 1rem; margin-bottom: 6px; color: var(--primary); }
         .structure-item p { font-size: 0.9rem; color: var(--text-light); }
 
-        /* How to use */
         .usage-steps {
             display: flex;
             flex-direction: column;
@@ -147,6 +141,88 @@
             border-top: 1px solid var(--border);
         }
 
+        /* About section */
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+        }
+        .about-content p { margin-bottom: 16px; }
+
+        /* Contact form */
+        .form-section {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: var(--card);
+            transition: border-color 0.15s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        .form-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 12px;
+        }
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: #f0fdf4;
+            border-radius: 12px;
+            border: 1px solid #86efac;
+        }
+        .form-success h3 { color: #16a34a; margin-bottom: 8px; font-size: 1.2rem; }
+        .form-success p { color: var(--text-light); }
+
         .footer {
             text-align: center;
             padding: 40px 0;
@@ -157,7 +233,9 @@
 
         @media (max-width: 640px) {
             .hero h1 { font-size: 1.8rem; }
+            .hero { padding: 60px 0 40px; }
             .skills-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -166,7 +244,7 @@
 <section class="hero">
     <div class="container">
         <h1>📋 咨询行业 AI 技能包</h1>
-        <p>一套专为咨询行业设计的可复用 AI 智能体技能（Skills）——让 AI 帮你把高频重复的工作稳定接走，你专注于判断与交付。</p>
+        <p>一套专为咨询行业设计的可复用 AI 智能体技能（Skills）——<br>让 AI 帮你把高频重复的工作稳定接走，你专注于判断与交付。</p>
         <a href="https://github.com/Alexandre0820/consulting-skills" class="btn">GitHub 仓库</a>
         <a href="https://github.com/Alexandre0820/consulting-skills/archive/refs/heads/main.zip" class="btn btn-outline">⬇ 下载 ZIP</a>
     </div>
@@ -275,6 +353,56 @@
     </div>
 </section>
 
+<section class="section" style="background: var(--card);">
+    <div class="container">
+        <h2 class="section-title">👤 关于我们</h2>
+        <div class="about-content">
+            <p>我们拥有 <strong>15 年管理咨询经验</strong>，曾先后任职于罗兰贝格（Roland Berger）和西蒙顾和（Simon-Kucher）等国际顶尖咨询机构，深度服务过多个行业的头部企业。</p>
+            <p>在欧洲生活和工作了 <strong>10 余年</strong>，兼具国际化视野与中国本土市场的落地能力。</p>
+            <p>当前，我们正在探索 <strong>AI-First 咨询公司</strong>的商业模式与实践——将 AI 能力深度嵌入咨询的每一个交付环节，实现效率的指数级提升。</p>
+            <p style="margin-top: 20px;">📮 邮件联系：<a href="mailto:contact-growth@proton.me" style="color: var(--primary); font-weight: 600;">contact-growth@proton.me</a></p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">💬 联系我们</h2>
+        <p style="text-align:center; color: var(--text-light); margin-bottom: 32px;">对 AI 技能使用有疑问？想探讨咨询行业 AI 转型合作？欢迎留言。</p>
+        <div class="form-section">
+            <div id="formContainer">
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">姓名 *</label>
+                            <input type="text" id="name" name="name" placeholder="您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱 *</label>
+                            <input type="email" id="email" name="email" placeholder="您的邮箱" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">联系方式（微信 / 电话）</label>
+                        <input type="text" id="phone" name="phone" placeholder="微信或手机号（选填）">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">您想了解的内容 *</label>
+                        <textarea id="message" name="message" placeholder="请描述您的需求或想探讨的问题..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">📤 发送留言</button>
+                </form>
+                <p class="form-note">提交后您的默认邮件客户端将打开，点击发送即可。</p>
+            </div>
+            <div id="successMessage" class="form-success">
+                <h3>✅ 感谢您的留言！</h3>
+                <p>请在弹出的邮件窗口中确认发送，我们会尽快回复您。</p>
+                <button class="btn" onclick="showForm()" style="margin-top: 16px;">继续留言</button>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="download-section">
     <div class="container">
         <h2 style="margin-bottom: 12px;">📥 立即下载</h2>
@@ -286,8 +414,9 @@
 
 <footer class="footer">
     <div class="container">
-        <p>本仓库内容来源于微信公众号 <strong>「增长 Growth Croissance」</strong></p>
+        <p>微信公众号：<strong>增长 Growth Croissance</strong></p>
         <p style="margin-top: 8px;">专注探索 <strong>AI + 咨询</strong> 的前沿实践</p>
+        <p style="margin-top: 8px;">📮 <a href="mailto:contact-growth@proton.me">contact-growth@proton.me</a></p>
         <p style="margin-top: 16px; font-size: 0.85rem;">
             <a href="https://github.com/Alexandre0820/consulting-skills">GitHub</a> ·
             <a href="https://mp.weixin.qq.com/s/7-aQi3nS7JtxZTHT30-F4Q">微信公众号原文</a>
@@ -295,6 +424,44 @@
         <p style="margin-top: 16px; font-size: 0.8rem;">MIT License</p>
     </div>
 </footer>
+
+<script>
+function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !message) {
+        alert('请填写姓名、邮箱和留言内容');
+        return;
+    }
+
+    const subject = encodeURIComponent('[咨询技能包] ' + name + ' 的留言');
+    const body = encodeURIComponent(
+        '姓名：' + name + '\n' +
+        '邮箱：' + email + '\n' +
+        '联系方式：' + (phone || '未填写') + '\n\n' +
+        '留言内容：\n' + message + '\n\n' +
+        '---\n' +
+        '来自：consulting-skills GitHub Pages'
+    );
+
+    // Open mailto link
+    window.location.href = 'mailto:contact-growth@proton.me?subject=' + subject + '&body=' + body;
+
+    // Show success
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('successMessage').style.display = 'block';
+}
+
+function showForm() {
+    document.getElementById('formContainer').style.display = 'block';
+    document.getElementById('successMessage').style.display = 'none';
+    document.getElementById('contactForm').reset();
+}
+</script>
 
 </body>
 </html>
