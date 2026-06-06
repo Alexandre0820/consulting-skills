@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>咨询行业 AI 技能包 · Consulting Agent Skills</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --accent: #f59e0b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 16px; font-weight: 700; }
+        .hero p { font-size: 1.15rem; opacity: 0.9; max-width: 640px; margin: 0 auto; }
+
+        /* Section */
+        .section { padding: 60px 0; }
+        .section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 32px; text-align: center; }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .skill-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            transition: transform 0.15s, box-shadow 0.15s;
+            cursor: pointer;
+        }
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .skill-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            text-align: center;
+            line-height: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .skill-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .skill-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.5; }
+
+        /* Structure */
+        .structure-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .structure-item {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        .structure-item h4 { font-size: 1rem; margin-bottom: 6px; color: var(--primary); }
+        .structure-item p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* How to use */
+        .usage-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .usage-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px 20px;
+            background: var(--card);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .usage-step .step-num {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .usage-step h4 { font-size: 1rem; margin-bottom: 4px; }
+        .usage-step p { font-size: 0.9rem; color: var(--text-light); }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s;
+            margin-top: 24px;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 12px;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        .download-section {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        .footer a { color: var(--primary); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.8rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="container">
+        <h1>📋 咨询行业 AI 技能包</h1>
+        <p>一套专为咨询行业设计的可复用 AI 智能体技能（Skills）——让 AI 帮你把高频重复的工作稳定接走，你专注于判断与交付。</p>
+        <a href="https://github.com/Alexandre0820/consulting-skills" class="btn">GitHub 仓库</a>
+        <a href="https://github.com/Alexandre0820/consulting-skills/archive/refs/heads/main.zip" class="btn btn-outline">⬇ 下载 ZIP</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">🎯 5 个咨询核心技能</h2>
+        <div class="skills-grid">
+            <div class="skill-card" onclick="location.href='skills/skill-1-interview-insights.md'">
+                <span class="skill-number">1</span>
+                <h3>客户访谈 → 结构化洞察</h3>
+                <p>访谈后整理时间从 1-2 小时压缩至 15 分钟。自动提炼痛点-根因-影响三元组，生成关键洞察与下轮问题。</p>
+            </div>
+            <div class="skill-card" onclick="location.href='skills/skill-2-research-issue-tree.md'">
+                <span class="skill-number">2</span>
+                <h3>案头研究 → 问题树草稿</h3>
+                <p>从「行业综述」到「可拆解的问题树」。输出一级/二级分支、待验证假设和研究空白。</p>
+            </div>
+            <div class="skill-card" onclick="location.href='skills/skill-3-weekly-report.md'">
+                <span class="skill-number">3</span>
+                <h3>客户经营周报自动草稿</h3>
+                <p>周报产出从 2-3 小时压缩至 20 分钟。自动对比趋势、识别异常、追踪上期建议执行。</p>
+            </div>
+            <div class="skill-card" onclick="location.href='skills/skill-4-proposal-deck.md'">
+                <span class="skill-number">4</span>
+                <h3>提案 Deck 结构与素材拼装</h3>
+                <p>提案准备时间缩短 60%+。AI 先搭骨架+素材建议，你只做故事线打磨。</p>
+            </div>
+            <div class="skill-card" onclick="location.href='skills/skill-5-project-review.md'">
+                <span class="skill-number">5</span>
+                <h3>项目复盘 → 知识资产</h3>
+                <p>让复盘从「进了网盘深处」变成可检索、可复用的组织知识资产。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--card);">
+    <div class="container">
+        <h2 class="section-title">📐 技能结构说明</h2>
+        <p style="text-align:center; color: var(--text-light); margin-bottom: 32px;">每个技能严格写清楚 8 件事，少了它就只是一段很长但没人愿意看的提示词</p>
+        <div class="structure-list">
+            <div class="structure-item">
+                <h4>🎯 解决的问题</h4>
+                <p>说明这个技能存在的业务意义</p>
+            </div>
+            <div class="structure-item">
+                <h4>📌 适用场景</h4>
+                <p>什么情况下触发这个技能</p>
+            </div>
+            <div class="structure-item">
+                <h4>📥 输入</h4>
+                <p>必须提供的信息与格式</p>
+            </div>
+            <div class="structure-item">
+                <h4>📤 输出</h4>
+                <p>交付物清单与结构要求</p>
+            </div>
+            <div class="structure-item">
+                <h4>🌐 需要的 Context</h4>
+                <p>模型需要了解的业务背景</p>
+            </div>
+            <div class="structure-item">
+                <h4>⚙️ 核心步骤</h4>
+                <p>可串行/并行的执行流程</p>
+            </div>
+            <div class="structure-item">
+                <h4>⬆️ 升级规则</h4>
+                <p>何时需要人工干预或自我优化</p>
+            </div>
+            <div class="structure-item">
+                <h4>📊 运行日志</h4>
+                <p>持续改进所需的追踪数据</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">📖 如何使用</h2>
+        <div class="usage-steps">
+            <div class="usage-step">
+                <span class="step-num">1</span>
+                <div>
+                    <h4>复制到智能体系统提示</h4>
+                    <p>打开技能 Markdown 文件，将核心内容复制到你的智能体 System Prompt 中即可使用。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <span class="step-num">2</span>
+                <div>
+                    <h4>作为工作方法论参考</h4>
+                    <p>即使不使用 AI，这些技能定义本身也是规范团队协作流程的参考框架。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <span class="step-num">3</span>
+                <div>
+                    <h4>下载导入</h4>
+                    <p>Clone 仓库到本地，每个 skill 文件均可直接导入兼容的 AI 工具。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="download-section">
+    <div class="container">
+        <h2 style="margin-bottom: 12px;">📥 立即下载</h2>
+        <p style="color: var(--text-light); margin-bottom: 24px;">包含 5 个完整的咨询技能文件，即拿即用</p>
+        <a href="https://github.com/Alexandre0820/consulting-skills" class="btn">查看 GitHub 仓库</a>
+        <a href="https://github.com/Alexandre0820/consulting-skills/archive/refs/heads/main.zip" class="btn" style="background: #16a34a; margin-left: 12px;">⬇ 下载 ZIP</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>本仓库内容来源于微信公众号 <strong>「增长 Growth Croissance」</strong></p>
+        <p style="margin-top: 8px;">专注探索 <strong>AI + 咨询</strong> 的前沿实践</p>
+        <p style="margin-top: 16px; font-size: 0.85rem;">
+            <a href="https://github.com/Alexandre0820/consulting-skills">GitHub</a> ·
+            <a href="https://mp.weixin.qq.com/s/7-aQi3nS7JtxZTHT30-F4Q">微信公众号原文</a>
+        </p>
+        <p style="margin-top: 16px; font-size: 0.8rem;">MIT License</p>
+    </div>
+</footer>
+
+</body>
+</html>
