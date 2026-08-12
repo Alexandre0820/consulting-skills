@@ -21,6 +21,7 @@
 | 3 | [客户经营周报自动草稿](skills/skill-3-weekly-report.md) | 周报产出从 2-3 小时压缩至 20 分钟 |
 | 4 | [提案 Deck 结构与素材拼装](skills/skill-4-proposal-deck.md) | 提案准备时间缩短 60%+ |
 | 5 | [项目复盘 → 知识资产](skills/skill-5-project-review.md) | 让复盘真正沉淀为组织可复用的能力 |
+| 6 | [Deck Review Agent](skills/deck-review-agent/README.md) | 在提交前识别故事线、论据与决策风险，让资深审阅聚焦真正需要判断的页面 |
 
 ---
 
